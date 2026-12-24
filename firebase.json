@@ -1,0 +1,16 @@
+{
+  "hosting": [
+    {
+      "target": "student",
+      "public": "Front/student/dist/browser",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [{ "source": "**", "destination": "/index.html" }]
+    },
+    {
+      "target": "management",
+      "public": "Front/management/dist/browser",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [{ "source": "**", "destination": "/index.html" }]
+    }
+  ]
+}

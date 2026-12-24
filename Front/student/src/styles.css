@@ -1,0 +1,21 @@
+:root { color-scheme: light; font-family: Tahoma, Arial, sans-serif; color: #17283b; background: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #b75a1c; outline-offset: 4px; }
+.skip { position: absolute; transform: translateY(-150%); padding: 1rem; background: #fff; }
+.skip:focus { transform: none; }
+header { background: #103746; color: #fff; padding: 1rem clamp(1rem, 5vw, 4rem); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: bold; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+nav a { text-decoration: none; }
+nav .current { text-decoration: underline; text-underline-offset: .4rem; }
+main { width: min(100% - 2rem, 68rem); margin: clamp(2rem, 7vw, 5rem) auto; }
+.intro { border-inline-start: .25rem solid #218075; padding-inline-start: 1rem; margin-block-end: 2rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 0; }
+p { line-height: 1.8; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.card { background: #fff; border: 1px solid #cfdae3; border-radius: .75rem; padding: 1.25rem; text-decoration: none; }
+.card:hover { border-color: #218075; }
+.card h2 { margin: 0; font-size: 1.2rem; }
+.status { color: #496070; }

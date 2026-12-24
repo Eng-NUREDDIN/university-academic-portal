@@ -1,0 +1,19 @@
+{
+  "name": "university-academic-portal",
+  "private": true,
+  "workspaces": [
+    "BE",
+    "Front/student",
+    "Front/management"
+  ],
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test -w @portal/api",
+    "dev:student": "npm run start -w @portal/student",
+    "dev:management": "npm run start -w @portal/management",
+    "dev:api": "npm run dev -w @portal/api"
+  }
+}

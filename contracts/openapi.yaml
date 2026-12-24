@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: University Academic Portal API
+  version: 0.1.0
+paths:
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      summary: Check API liveness
+      responses:
+        '200':
+          description: The API is running.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service]
+                properties:
+                  status:
+                    const: ok
+                  service:
+                    const: academic-portal-api
