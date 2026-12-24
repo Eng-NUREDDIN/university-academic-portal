@@ -9,3 +9,4 @@ coverage/
 *.docx
 *.pdf
 *.log
+/graphify-out/cache/
