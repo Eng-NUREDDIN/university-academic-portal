@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: University Academic Portal API
-  version: 0.1.0
+  version: 0.5.0
 paths:
   /api/v1/health:
     get:
@@ -20,3 +20,556 @@ paths:
                     const: ok
                   service:
                     const: academic-portal-api
+  /api/v1/health/ready:
+    get:
+      operationId: getReadiness
+      summary: Check API and MongoDB readiness
+      responses:
+        '200':
+          description: API and MongoDB 9.0.9 are connected.
+        '503':
+          description: MongoDB is not configured or unreachable.
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      summary: Create a demo/user session isolated by portal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password, portal]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                portal:
+                  type: string
+                  enum: [student, management]
+      responses:
+        '200':
+          description: Authenticated session created.
+        '400':
+          description: Missing or invalid input.
+        '401':
+          description: Invalid credentials.
+        '403':
+          description: Account suspended or role not permitted for this portal.
+  /api/v1/auth/me:
+    get:
+      operationId: getCurrentUser
+      summary: Get the authenticated user from the Bearer session token
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current authenticated user profile.
+        '401':
+          description: Missing, expired, revoked, or invalidated session.
+  /api/v1/auth/logout:
+    post:
+      operationId: logout
+      summary: Revoke the active session token
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Session revoked.
+  /api/v1/admissions/my-application:
+    get:
+      operationId: getMyAdmissionApplication
+      summary: Get the authenticated new student's admission dossier (no internal notes)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Admission dossier with doc items and visible replies.
+        '401':
+          description: Missing or invalid session.
+        '403':
+          description: Forbidden for non-student roles.
+  /api/v1/admissions/my-application/items/{itemId}/upload:
+    post:
+      operationId: uploadAdmissionItem
+      summary: Upload or re-upload a document item (locked if already accepted)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName]
+              properties:
+                fileName:
+                  type: string
+                fileSizeKb:
+                  type: number
+      responses:
+        '200':
+          description: Updated admission dossier.
+        '409':
+          description: Item is already accepted or dossier is locked.
+  /api/v1/admissions/my-application/submit:
+    post:
+      operationId: submitMyAdmissionApplication
+      summary: Submit or resubmit the admission dossier for digital review
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dossier submitted.
+        '400':
+          description: Missing required documents.
+  /api/v1/admissions/my-application/replies:
+    post:
+      operationId: addStudentAdmissionReply
+      summary: Post a visible reply inside the student's admission request
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body:
+                  type: string
+      responses:
+        '200':
+          description: Updated dossier with new visible reply.
+  /api/v1/admissions/queue:
+    get:
+      operationId: listAdmissionsQueue
+      summary: List admission applications for management staff
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Admission review queue.
+        '403':
+          description: Staff role required.
+  /api/v1/admissions/queue/{applicationId}:
+    get:
+      operationId: getAdmissionQueueDossier
+      summary: Get full admission dossier including isolated internal notes and audit logs
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Full admission dossier for authorized staff.
+        '403':
+          description: Staff role required.
+  /api/v1/admissions/queue/{applicationId}/digital-review:
+    post:
+      operationId: reviewAdmissionDigitalItem
+      summary: Accept or reject a document item during digital review (ACT-06)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [itemId, decision]
+              properties:
+                itemId:
+                  type: string
+                decision:
+                  type: string
+                  enum: [ACCEPTED, REJECTED]
+                reason:
+                  type: string
+      responses:
+        '200':
+          description: Updated dossier.
+        '400':
+          description: Mandatory rejection reason missing.
+        '403':
+          description: Reviewer role (ACT-06) required.
+  /api/v1/admissions/queue/{applicationId}/verify-original:
+    post:
+      operationId: verifyAdmissionOriginalItem
+      summary: Record physical original document verification and receipt number (ACT-06)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [itemId, status]
+              properties:
+                itemId:
+                  type: string
+                status:
+                  type: string
+                  enum: [RECEIVED_MATCHED, MISMATCHED]
+                receiptNo:
+                  type: string
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: Updated dossier.
+        '403':
+          description: Reviewer role (ACT-06) required.
+  /api/v1/admissions/queue/{applicationId}/approve:
+    post:
+      operationId: approveAdmissionApplication
+      summary: Approve admission after all required physical originals are verified (ACT-07)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Approved; assigns university_no and promotes ACT-02 to ACT-03.
+        '403':
+          description: Approver role (ACT-07) required.
+        '409':
+          description: Physical originals gate (FR-008) not satisfied.
+  /api/v1/admissions/queue/{applicationId}/replies:
+    post:
+      operationId: addStaffAdmissionReply
+      summary: Post a student-visible reply inside an admission request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body:
+                  type: string
+      responses:
+        '200':
+          description: Updated dossier.
+  /api/v1/admissions/queue/{applicationId}/internal-notes:
+    post:
+      operationId: addAdmissionInternalNote
+      summary: Post a staff-only isolated internal note (UC-14)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body:
+                  type: string
+      responses:
+        '200':
+          description: Updated dossier with new internal note.
+        '403':
+          description: Staff role required.
+  /api/v1/registration/catalog:
+    get:
+      operationId: getRegistrationCatalog
+      summary: Get courses, live section capacities, eligibility checks, and active enrollments (ACT-03)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Term summary, active enrollments, and course catalog with eligibility reasons.
+        '403':
+          description: Active student role (ACT-03) required.
+  /api/v1/registration/enroll:
+    post:
+      operationId: enrollInSection
+      summary: Atomically reserve a seat and enroll in a section (supports Idempotency-Key)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sectionId]
+              properties:
+                sectionId:
+                  type: string
+      responses:
+        '200':
+          description: Seat reserved and enrolled atomically.
+        '409':
+          description: Section full, time conflict, missing prerequisite, or credit cap exceeded.
+  /api/v1/registration/swap:
+    post:
+      operationId: swapEnrollmentSection
+      summary: Atomically switch sections while preserving the current seat on failure (UC-07)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enrollmentId, targetSectionId]
+              properties:
+                enrollmentId:
+                  type: string
+                targetSectionId:
+                  type: string
+      responses:
+        '200':
+          description: Section swapped atomically.
+        '409':
+          description: Target full, conflict, or max swaps reached; original seat preserved.
+  /api/v1/registration/enrollments/{enrollmentId}/drop:
+    post:
+      operationId: dropEnrollment
+      summary: Drop an active enrollment and release its seat atomically
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: enrollmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Enrollment dropped and seat released.
+  /api/v1/registration/manage/offerings:
+    get:
+      operationId: getManagementOfferings
+      summary: View all term sections and capacities for management staff
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Offerings list and term window states.
+  /api/v1/registration/manage/sections/{sectionId}:
+    patch:
+      operationId: updateSectionConfig
+      summary: Update section capacity (not below enrolled count) or status
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: sectionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Updated offerings list.
+  /api/v1/registration/manage/windows:
+    patch:
+      operationId: updateRegistrationWindows
+      summary: Toggle registration or add/drop windows (ACT-07 / ACT-08)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Updated window settings.
+  /api/v1/workgroups:
+    get:
+      operationId: listWorkgroups
+      summary: List course workgroups and scoped join requests (UC-15)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Workgroups list.
+    post:
+      operationId: createWorkgroup
+      summary: Create a workgroup (ACT-05 / ACT-07 / ACT-08)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Workgroup created.
+  /api/v1/workgroups/{workgroupId}/assign:
+    post:
+      operationId: assignWorkgroupMember
+      summary: Directly assign a student to a workgroup (UC-15 / FR-044)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Member assigned.
+  /api/v1/workgroups/{workgroupId}/join-requests:
+    post:
+      operationId: requestWorkgroupJoin
+      summary: Submit a student join request (ACT-03)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Join request submitted.
+  /api/v1/workgroups/join-requests/{joinRequestId}/decide:
+    post:
+      operationId: decideWorkgroupJoin
+      summary: Approve or reject a workgroup join request (ACT-05 or scoped coordinator)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Decision applied.
+  /api/v1/grades/my-grades:
+    get:
+      operationId: getMyPublishedGrades
+      summary: View strictly PUBLISHED grades and own objections (FR-020 / FR-021)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Published grades and objections.
+  /api/v1/grades/objections:
+    post:
+      operationId: submitGradeObjection
+      summary: Submit an objection against a published grade (FR-022)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Objection submitted.
+  /api/v1/grades/manage:
+    get:
+      operationId: getGradesManageOverview
+      summary: View all grades (draft/reviewed/published) and objections (staff only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Grades and objections list.
+  /api/v1/grades/manage/draft:
+    post:
+      operationId: createDraftGrade
+      summary: Enter a draft grade (ACT-05 / ACT-08)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Draft grade recorded.
+  /api/v1/grades/manage/{gradeId}/review:
+    post:
+      operationId: reviewGrade
+      summary: Move draft grade to REVIEWED (ACT-06 / ACT-08)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Grade reviewed.
+  /api/v1/grades/manage/{gradeId}/publish:
+    post:
+      operationId: publishGrade
+      summary: Approve and publish a reviewed grade (ACT-07 only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Grade published.
+  /api/v1/grades/manage/objections/{objectionId}/decide:
+    post:
+      operationId: decideGradeObjection
+      summary: Decide on a grade objection with mandatory reason (ACT-07 only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Decision recorded.
+  /api/v1/documents/my-requests:
+    get:
+      operationId: getMyDocumentRequests
+      summary: View eligible document catalog (ACT-03 vs ACT-04) and own requests (FR-011 / FR-029)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Catalog and requests.
+  /api/v1/documents/requests:
+    post:
+      operationId: createDocumentRequest
+      summary: Submit a document request respecting student/graduate catalog separation
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Document request submitted.
+  /api/v1/documents/manage/queue:
+    get:
+      operationId: listDocumentQueue
+      summary: List all official document requests (staff only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Document requests queue.
+  /api/v1/documents/manage/{docRequestId}/process:
+    post:
+      operationId: processDocumentRequest
+      summary: Approve, deliver, or reject a document request respecting ACT-07 rules
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Request updated.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

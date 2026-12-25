@@ -1,0 +1,26 @@
+services:
+  mongodb:
+    image: mongo:9.0.9
+    container_name: academic-portal-mongo
+    restart: unless-stopped
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "try { const s = rs.status(); if (s.ok !== 1) throw new Error('not ready'); } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: '127.0.0.1:27017'}]}); } quit(db.adminCommand({ ping: 1 }).ok === 1 ? 0 : 1);"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  mongodb_data:

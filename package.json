@@ -14,6 +14,10 @@
     "test": "npm run test -w @portal/api",
     "dev:student": "npm run start -w @portal/student",
     "dev:management": "npm run start -w @portal/management",
-    "dev:api": "npm run dev -w @portal/api"
+    "dev:api": "npm run dev -w @portal/api",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:status": "docker compose ps",
+    "db:seed": "node --env-file-if-exists=BE/.env.dev database/seed-demo.mjs"
   }
 }

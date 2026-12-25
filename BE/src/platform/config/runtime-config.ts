@@ -1,7 +1,14 @@
 const environments = ['dev', 'stage', 'production'] as const;
 type Environment = (typeof environments)[number];
 
-export function loadRuntimeConfig(env: NodeJS.ProcessEnv = process.env) {
+export interface RuntimeConfig {
+  name: Environment;
+  port: number;
+  origins: string[];
+  mongodbUri: string;
+}
+
+export function loadRuntimeConfig(env: NodeJS.ProcessEnv = process.env): RuntimeConfig {
   const name = env.APP_ENV ?? 'dev';
   if (!environments.some(value => value === name)) {
     throw new Error('APP_ENV must be dev, stage or production');
@@ -21,5 +28,9 @@ export function loadRuntimeConfig(env: NodeJS.ProcessEnv = process.env) {
       throw new Error('Non-development origins must use HTTPS');
     }
   }
-  return { name: name as Environment, port, origins };
+  const mongodbUri = (env.MONGODB_URI ?? '').trim();
+  if (mongodbUri && !/^mongodb(\+srv)?:\/\//.test(mongodbUri)) {
+    throw new Error('MONGODB_URI must start with mongodb:// or mongodb+srv://');
+  }
+  return { name: name as Environment, port, origins, mongodbUri };
 }

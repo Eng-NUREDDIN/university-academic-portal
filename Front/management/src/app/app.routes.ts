@@ -1,8 +1,11 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './platform/auth.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', loadComponent: () => import('./features/home/home.page').then(m => m.HomePage) },
-  { path: 'review', loadComponent: () => import('./features/review/review.page').then(m => m.FeaturePage) },
-  { path: 'academic', loadComponent: () => import('./features/academic/academic.page').then(m => m.FeaturePage) },
+  { path: 'login', loadComponent: () => import('./features/login/login.page').then(m => m.LoginPage) },
+  { path: 'review', canActivate: [authGuard], loadComponent: () => import('./features/review/review.page').then(m => m.FeaturePage) },
+  { path: 'academic', canActivate: [authGuard], loadComponent: () => import('./features/academic/academic.page').then(m => m.FeaturePage) },
+  { path: 'operations', canActivate: [authGuard], loadComponent: () => import('./features/operations/operations.page').then(m => m.FeaturePage) },
   { path: '**', redirectTo: '' },
 ];
