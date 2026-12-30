@@ -11,3 +11,5 @@ coverage/
 *.log
 /graphify-out/cache/
 BE/uploads/
+
+uploads/
