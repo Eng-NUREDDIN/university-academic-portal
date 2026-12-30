@@ -60,6 +60,10 @@ import { AuthService } from './platform/auth.service';
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               <span>مجموعات العمل</span>
             </a>
+            <a routerLink="/lab-groups" routerLinkActive="current" class="nav-item" ariaCurrentWhenActive="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>
+              <span>غروبات العملي والمشاريع</span>
+            </a>
             <a routerLink="/grades" routerLinkActive="current" class="nav-item" ariaCurrentWhenActive="page">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               <span>العلامات والاعتراضات</span>
@@ -115,6 +119,7 @@ import { AuthService } from './platform/auth.service';
             <a routerLink="/requests" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">طلباتي وسجل القيد</a>
             <a routerLink="/courses" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">المقررات والشُّعب</a>
             <a routerLink="/workgroups" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">مجموعات العمل</a>
+            <a routerLink="/lab-groups" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">غروبات العملي والمشاريع</a>
             <a routerLink="/grades" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">العلامات والاعتراضات</a>
             <a routerLink="/documents" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">الوثائق الرسمية</a>
             @if (auth.user()) {

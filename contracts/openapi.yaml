@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: University Academic Portal API
-  version: 0.6.0
+  version: 0.7.0
 paths:
   /api/v1/health:
     get:
@@ -655,6 +655,123 @@ paths:
       responses:
         '200':
           description: Binary file stream.
+  /api/v1/lab-groups/courses:
+    get:
+      operationId: listLabCourses
+      summary: List courses with an active lab component
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lab courses list.
+  /api/v1/lab-groups/courses/{courseCode}:
+    get:
+      operationId: getLabCourseWorkspace
+      summary: Get config, groups, invites, project statuses, unassigned alerts, and transfers
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lab workspace payload.
+  /api/v1/lab-groups/courses/{courseCode}/config:
+    put:
+      operationId: saveLabCourseConfig
+      summary: Configure min/max size, instructions, deadline, and publish state (instructor)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Updated workspace.
+  /api/v1/lab-groups/courses/{courseCode}/groups:
+    post:
+      operationId: createLabGroup
+      summary: Create student group or instructor manual override group (no limits)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Group created.
+  /api/v1/lab-groups/groups/{groupId}/invite:
+    post:
+      operationId: inviteToLabGroup
+      summary: Invite any enrolled student in the same course
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Invitation created.
+  /api/v1/lab-groups/groups/{groupId}/join-request:
+    post:
+      operationId: requestJoinLabGroup
+      summary: Submit a join request to a lab group
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Join request submitted.
+  /api/v1/lab-groups/memberships/{membershipId}/respond:
+    post:
+      operationId: respondLabMembership
+      summary: Accept/decline invitation or join request (atomic CANCELLED_AUTO cleanup on accept)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Membership updated.
+  /api/v1/lab-groups/groups/{groupId}/leave:
+    post:
+      operationId: leaveLabGroup
+      summary: Leave group before deadline (transfers leadership automatically)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Left group.
+  /api/v1/lab-groups/groups/{groupId}/override-assign:
+    post:
+      operationId: instructorOverrideAssignStudent
+      summary: Manually add/move a student bypassing limits and deadline
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Student assigned.
+  /api/v1/lab-groups/groups/{groupId}/project:
+    put:
+      operationId: updateLabProjectProposal
+      summary: Edit or submit project title and description (locked once ACCEPTED)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Proposal saved.
+  /api/v1/lab-groups/groups/{groupId}/project/review:
+    post:
+      operationId: reviewLabProjectProposal
+      summary: Instructor decision ACCEPTED (locks edits), REVISION_REQUESTED, REJECTED, or REOPEN
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Review applied.
+  /api/v1/lab-groups/courses/{courseCode}/transfers:
+    post:
+      operationId: createLabTransferRequest
+      summary: Submit post-deadline exceptional transfer request to instructor
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Transfer request created.
+  /api/v1/lab-groups/transfers/{transferId}/decide:
+    post:
+      operationId: decideLabTransferRequest
+      summary: Approve or reject post-deadline transfer request (instructor)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Decision applied.
 components:
   securitySchemes:
     bearerAuth:

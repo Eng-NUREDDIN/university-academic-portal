@@ -63,6 +63,10 @@ import { AuthService } from './platform/auth.service';
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <span>المراسلات الداخلية</span>
             </a>
+            <a routerLink="/lab-groups" routerLinkActive="current" class="nav-item" ariaCurrentWhenActive="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>
+              <span>غروبات العملي</span>
+            </a>
             <a routerLink="/staff-admin" routerLinkActive="current" class="nav-item" ariaCurrentWhenActive="page">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span>الحسابات والصلاحيات</span>
@@ -115,6 +119,7 @@ import { AuthService } from './platform/auth.service';
             <a routerLink="/academic" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">الشؤون الأكاديمية</a>
             <a routerLink="/operations" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">المجموعات والعلامات والوثائق</a>
             <a routerLink="/chat" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">المراسلات الداخلية</a>
+            <a routerLink="/lab-groups" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">غروبات العملي</a>
             <a routerLink="/staff-admin" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">الحسابات والصلاحيات</a>
             @if (auth.user()) {
               <button type="button" class="btn-sidebar" style="margin-top:0.5rem;" (click)="logout()">تسجيل الخروج</button>

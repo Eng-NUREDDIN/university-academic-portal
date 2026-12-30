@@ -93,6 +93,18 @@ export class MongoService implements OnModuleDestroy {
       db.collection('chat_messages').createIndex({ conversation_id: 1, created_at: 1 }, { name: 'idx_chat_msg_conv_time' }),
       db.collection('chat_messages').createIndex({ expires_at: 1 }, { expireAfterSeconds: 0, name: 'ttl_chat_messages_8_months' }),
       db.collection('chat_attachments').createIndex({ attachment_id: 1 }, { unique: true, name: 'uk_chat_attach_id' }),
+      db.collection('lab_group_configs').createIndex({ course_code: 1 }, { unique: true, name: 'uk_lab_cfg_course' }),
+      db.collection('lab_groups').createIndex({ group_id: 1 }, { unique: true, name: 'uk_lab_group_id' }),
+      db.collection('lab_group_members').createIndex({ membership_id: 1 }, { unique: true, name: 'uk_lab_member_id' }),
+      db.collection('lab_group_members').createIndex(
+        { course_code: 1, student_user_id: 1 },
+        {
+          unique: true,
+          partialFilterExpression: { status: 'JOINED' },
+          name: 'uk_lab_one_joined_per_course',
+        },
+      ),
+      db.collection('lab_transfer_requests').createIndex({ transfer_id: 1 }, { unique: true, name: 'uk_lab_transfer_id' }),
     ]);
   }
 

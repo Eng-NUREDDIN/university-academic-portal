@@ -6,6 +6,7 @@ import { ChatModule } from './features/chat/chat.module.js';
 import { DocumentsModule } from './features/documents/documents.module.js';
 import { GradesModule } from './features/grades/grades.module.js';
 import { HealthModule } from './features/health/health.module.js';
+import { LabGroupsModule } from './features/lab-groups/lab-groups.module.js';
 import { RegistrationModule } from './features/registration/registration.module.js';
 import { WorkgroupsModule } from './features/workgroups/workgroups.module.js';
 import { DatabaseModule } from './platform/database/database.module.js';
@@ -20,6 +21,7 @@ import { DatabaseModule } from './platform/database/database.module.js';
     AdmissionsModule,
     RegistrationModule,
     WorkgroupsModule,
+    LabGroupsModule,
     GradesModule,
     DocumentsModule,
   ],

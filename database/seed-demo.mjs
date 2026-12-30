@@ -531,7 +531,28 @@ try {
     { upsert: true },
   );
 
-  console.log(`Seeded ${demoAccounts.length} demo accounts + S03-S11 synthetic datasets.`);
+  // S12 Synthetic Lab Course Config (has_lab = true)
+  const twoWeeksAhead = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+  await db.collection('lab_group_configs').updateOne(
+    { course_code: 'CS102' },
+    {
+      $setOnInsert: {
+        course_code: 'CS102',
+        course_title_ar: 'البرمجة كائنية التوجه (عملي ومشروع)',
+        has_lab: true,
+        min_size: 2,
+        max_size: 4,
+        instructions_ar: 'يرجى تشكيل مجموعات من طالبَين إلى 4 طلاب قبل انتهاء المهلة، ثم كتابة اسم المشروع ووصفه لإرساله للمراجعة والاعتماد.',
+        join_deadline: twoWeeksAhead,
+        published: true,
+        updated_by_user_id: 'demo-act-05',
+        updated_at: now,
+      },
+    },
+    { upsert: true },
+  );
+
+  console.log(`Seeded ${demoAccounts.length} demo accounts + S03-S12 synthetic datasets.`);
 } finally {
   await client.close();
 }

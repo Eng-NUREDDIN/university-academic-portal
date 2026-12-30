@@ -7,6 +7,7 @@ export const routes: Routes = [
   { path: 'requests', canActivate: [authGuard], loadComponent: () => import('./features/requests/requests.page').then(m => m.FeaturePage) },
   { path: 'courses', canActivate: [authGuard], loadComponent: () => import('./features/courses/courses.page').then(m => m.FeaturePage) },
   { path: 'workgroups', canActivate: [authGuard], loadComponent: () => import('./features/workgroups/workgroups.page').then(m => m.FeaturePage) },
+  { path: 'lab-groups', canActivate: [authGuard], loadComponent: () => import('./features/lab-groups/lab-groups.page').then(m => m.FeaturePage) },
   { path: 'grades', canActivate: [authGuard], loadComponent: () => import('./features/grades/grades.page').then(m => m.FeaturePage) },
   { path: 'documents', canActivate: [authGuard], loadComponent: () => import('./features/documents/documents.page').then(m => m.FeaturePage) },
   { path: '**', redirectTo: '' },
