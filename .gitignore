@@ -10,3 +10,4 @@ coverage/
 *.pdf
 *.log
 /graphify-out/cache/
+BE/uploads/

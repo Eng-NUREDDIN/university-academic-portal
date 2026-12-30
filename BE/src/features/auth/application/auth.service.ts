@@ -9,6 +9,7 @@ import {
 import { MongoService } from '../../../platform/database/mongo.service.js';
 import {
   isRoleAllowedForPortal,
+  resolveEffectivePermissions,
   ROLE_LABELS_AR,
   type PortalType,
   type PublicUser,
@@ -48,8 +49,10 @@ export class AuthService {
       username: user.username,
       email: user.email,
       displayNameAr: user.display_name_ar,
+      departmentAr: user.department_ar ?? null,
       role: user.primary_actor_role,
       roleLabelAr: ROLE_LABELS_AR[user.primary_actor_role],
+      permissions: resolveEffectivePermissions(user),
       portal,
       isSyntheticDemo: user.is_synthetic_demo,
     };

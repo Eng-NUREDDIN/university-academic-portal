@@ -7,5 +7,7 @@ export const routes: Routes = [
   { path: 'review', canActivate: [authGuard], loadComponent: () => import('./features/review/review.page').then(m => m.FeaturePage) },
   { path: 'academic', canActivate: [authGuard], loadComponent: () => import('./features/academic/academic.page').then(m => m.FeaturePage) },
   { path: 'operations', canActivate: [authGuard], loadComponent: () => import('./features/operations/operations.page').then(m => m.FeaturePage) },
+  { path: 'staff-admin', canActivate: [authGuard], loadComponent: () => import('./features/staff-admin/staff-admin.page').then(m => m.FeaturePage) },
+  { path: 'chat', canActivate: [authGuard], loadComponent: () => import('./features/chat/chat.page').then(m => m.FeaturePage) },
   { path: '**', redirectTo: '' },
 ];

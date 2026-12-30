@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: University Academic Portal API
-  version: 0.5.0
+  version: 0.6.0
 paths:
   /api/v1/health:
     get:
@@ -568,6 +568,93 @@ paths:
       responses:
         '200':
           description: Request updated.
+  /api/v1/admin/staff:
+    get:
+      operationId: getStaffPermissionsMatrix
+      summary: List all staff/faculty accounts and granular permissions matrix
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Permission catalog, roles, and staff matrix.
+    post:
+      operationId: createStaffAccount
+      summary: Create a new staff/faculty account (MANAGE_STAFF_ACCOUNTS)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Account created and audited.
+  /api/v1/admin/staff/{userId}/permissions:
+    patch:
+      operationId: updateStaffPermissions
+      summary: Grant or revoke granular permissions (MANAGE_PERMISSIONS)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Updated matrix.
+  /api/v1/admin/staff/{userId}/status:
+    patch:
+      operationId: updateStaffAccountStatus
+      summary: Activate or suspend a staff/faculty account
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Updated matrix.
+  /api/v1/chat/directory:
+    get:
+      operationId: getStaffChatDirectory
+      summary: Search all active faculty and staff names (students strictly forbidden 403)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Staff directory with 8-month retention note.
+  /api/v1/chat/conversations:
+    get:
+      operationId: listChatConversations
+      summary: List active staff conversations
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Conversations list.
+    post:
+      operationId: openChatConversation
+      summary: Open or create a 1-on-1 staff/faculty conversation
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Conversation thread.
+  /api/v1/chat/conversations/{conversationId}/messages:
+    get:
+      operationId: getChatMessages
+      summary: Fetch last 8 months of messages
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Messages within 8-month retention window.
+    post:
+      operationId: sendChatMessage
+      summary: Send text and/or image/file attachment (up to 10 MB, 8-month TTL)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Updated thread.
+  /api/v1/chat/attachments/{attachmentId}:
+    get:
+      operationId: downloadChatAttachment
+      summary: Authenticated participant-only attachment download (nosniff)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Binary file stream.
 components:
   securitySchemes:
     bearerAuth:
