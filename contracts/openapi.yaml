@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: University Academic Portal API
-  version: 0.7.0
+  version: 0.8.0
 paths:
   /api/v1/health:
     get:
@@ -772,6 +772,153 @@ paths:
       responses:
         '200':
           description: Decision applied.
+  /api/v1/notifications/my:
+    get:
+      operationId: getMyNotifications
+      summary: List user notifications and unread count
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Notifications list.
+  /api/v1/notifications/broadcast:
+    post:
+      operationId: broadcastNotification
+      summary: Staff broadcast notification to user or role
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Notifications sent.
+  /api/v1/verification/public/{verifyCode}:
+    get:
+      operationId: verifyDocumentPublic
+      summary: Public QR document authenticity check (no auth required)
+      responses:
+        '200':
+          description: Validity proof and SHA-256 signature.
+  /api/v1/verification/issue:
+    post:
+      operationId: issueDocumentVerification
+      summary: Issue verifiable QR code and SHA-256 signature for an official document
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Issued verification code.
+  /api/v1/verification/clearance/my:
+    get:
+      operationId: getMyGraduationClearance
+      summary: Get 5-department digital graduation clearance checklist
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Clearance checklist.
+  /api/v1/waitlist/join:
+    post:
+      operationId: joinSectionWaitlist
+      summary: Join intelligent waitlist for a full section
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Added to waitlist.
+  /api/v1/waitlist/sections/{sectionId}/bump:
+    post:
+      operationId: bumpSectionWaitlist
+      summary: Offer seat to #1 waiting student (24h window + notification)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Bump result.
+  /api/v1/waitlist/degree-audit:
+    get:
+      operationId: getDegreeAudit
+      summary: Interactive degree progress audit and What-If major simulator
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Degree audit breakdown.
+  /api/v1/attendance/sessions:
+    post:
+      operationId: createAttendanceSession
+      summary: Open dynamic rotating QR attendance session (30s rotation)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Session opened with rotating token.
+  /api/v1/attendance/sessions/{sessionId}/check-in:
+    post:
+      operationId: checkInAttendance
+      summary: Student check-in using active 30s rotating token
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Recorded PRESENT.
+  /api/v1/attendance/excuses:
+    post:
+      operationId: submitExcusePetition
+      summary: Submit medical/official excuse petition (auto-syncs ABSENT to EXCUSED on approval)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Excuse submitted.
+  /api/v1/campus-ops/exams:
+    get:
+      operationId: listExamSchedules
+      summary: List exams and student hall ticket seating allocation
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Exam schedules.
+    post:
+      operationId: createExamWithSeating
+      summary: Create exam and run algorithmic seating and proctor allocation
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Exam created.
+  /api/v1/campus-ops/office-hours:
+    get:
+      operationId: listOfficeHours
+      summary: List faculty office hours slots
+      responses:
+        '200':
+          description: Office hours list.
+    post:
+      operationId: createOfficeHour
+      summary: Add faculty office hour slot
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Slot created.
+  /api/v1/campus-ops/office-hours/{slotId}/book:
+    post:
+      operationId: bookOfficeHour
+      summary: Book a student appointment in an office hour slot
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Booked.
+  /api/v1/campus-ops/early-alerts/run:
+    post:
+      operationId: runEarlyAlertScan
+      summary: Run automated early alert scan for at-risk students
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Scan complete with alerts list.
 components:
   securitySchemes:
     bearerAuth:

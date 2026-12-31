@@ -71,6 +71,10 @@ import { AuthService } from './platform/auth.service';
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span>الحسابات والصلاحيات</span>
             </a>
+            <a routerLink="/smart-hub" routerLinkActive="current" class="nav-item" ariaCurrentWhenActive="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+              <span>المركز الذكي</span>
+            </a>
           </nav>
 
           <div class="sidebar-foot">
@@ -121,6 +125,7 @@ import { AuthService } from './platform/auth.service';
             <a routerLink="/chat" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">المراسلات الداخلية</a>
             <a routerLink="/lab-groups" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">غروبات العملي</a>
             <a routerLink="/staff-admin" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">الحسابات والصلاحيات</a>
+            <a routerLink="/smart-hub" routerLinkActive="current" class="nav-item" (click)="mobileOpen.set(false)">المركز الذكي</a>
             @if (auth.user()) {
               <button type="button" class="btn-sidebar" style="margin-top:0.5rem;" (click)="logout()">تسجيل الخروج</button>
             } @else {

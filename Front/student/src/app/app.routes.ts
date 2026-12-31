@@ -10,5 +10,6 @@ export const routes: Routes = [
   { path: 'lab-groups', canActivate: [authGuard], loadComponent: () => import('./features/lab-groups/lab-groups.page').then(m => m.FeaturePage) },
   { path: 'grades', canActivate: [authGuard], loadComponent: () => import('./features/grades/grades.page').then(m => m.FeaturePage) },
   { path: 'documents', canActivate: [authGuard], loadComponent: () => import('./features/documents/documents.page').then(m => m.FeaturePage) },
+  { path: 'smart-hub', canActivate: [authGuard], loadComponent: () => import('./features/smart-hub/smart-hub.page').then(m => m.FeaturePage) },
   { path: '**', redirectTo: '' },
 ];

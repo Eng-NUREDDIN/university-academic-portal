@@ -105,6 +105,17 @@ export class MongoService implements OnModuleDestroy {
         },
       ),
       db.collection('lab_transfer_requests').createIndex({ transfer_id: 1 }, { unique: true, name: 'uk_lab_transfer_id' }),
+      db.collection('notifications').createIndex({ notification_id: 1 }, { unique: true, name: 'uk_notif_id' }),
+      db.collection('notifications').createIndex({ user_id: 1, created_at: -1 }, { name: 'idx_notif_user_time' }),
+      db.collection('document_verifications').createIndex({ verify_code: 1 }, { unique: true, name: 'uk_doc_verify_code' }),
+      db.collection('graduation_clearances').createIndex({ student_user_id: 1 }, { unique: true, name: 'uk_grad_clearance_student' }),
+      db.collection('section_waitlists').createIndex({ waitlist_id: 1 }, { unique: true, name: 'uk_waitlist_id' }),
+      db.collection('attendance_sessions').createIndex({ session_id: 1 }, { unique: true, name: 'uk_att_session_id' }),
+      db.collection('attendance_records').createIndex({ session_id: 1, student_user_id: 1 }, { unique: true, name: 'uk_att_session_student' }),
+      db.collection('excuse_petitions').createIndex({ excuse_id: 1 }, { unique: true, name: 'uk_excuse_id' }),
+      db.collection('exam_schedules').createIndex({ exam_id: 1 }, { unique: true, name: 'uk_exam_id' }),
+      db.collection('office_hour_slots').createIndex({ slot_id: 1 }, { unique: true, name: 'uk_office_slot_id' }),
+      db.collection('early_alerts').createIndex({ alert_id: 1 }, { unique: true, name: 'uk_early_alert_id' }),
     ]);
   }
 
